@@ -8,6 +8,7 @@ import {
 import * as React from "react";
 import { DefaultCatchBoundary } from "~/components/DefaultCatchBoundary";
 import { NotFound } from "~/components/NotFound";
+import { soroiTelemetryScripts } from "~/lib/soroi-telemetry";
 import { getTheme, type Theme } from "~/serverFunctions/theme";
 import appCss from "~/styles/app.css?url";
 
@@ -57,6 +58,7 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
     ],
+    scripts: soroiTelemetryScripts(),
   }),
   beforeLoad: async () => ({ theme: await getTheme() }),
   headers: () => ({
