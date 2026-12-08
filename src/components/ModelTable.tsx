@@ -71,7 +71,11 @@ export function ModelTable({
             <th scope="col" className={`${TH} hidden text-right lg:table-cell`}>
               In / out $
             </th>
-            <th scope="col" className={`${TH} hidden text-right md:table-cell`}>
+            <th
+              scope="col"
+              title="Mean output tokens per second over the whole request, including time to first token and reasoning"
+              className={`${TH} hidden text-right md:table-cell`}
+            >
               Tok/s
             </th>
             <th scope="col" className={`${TH} hidden text-right md:table-cell`}>

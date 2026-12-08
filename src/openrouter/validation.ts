@@ -19,9 +19,9 @@ const aaModelSchema = z.object({
     })
     .nullable()
     .optional(),
-  performance: z
+  performance_v3: z
     .object({
-      median_output_tokens_per_second: nullableNumber,
+      mean_output_tokens_per_second: nullableNumber,
     })
     .nullable()
     .optional(),

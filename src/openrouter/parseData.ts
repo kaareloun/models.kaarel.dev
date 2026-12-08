@@ -69,7 +69,7 @@ export function parseAAData(raw: AAModel[]): Model[] {
       .filter((d): d is string => !!d)
       .sort();
     const speeds = variants
-      .map((v) => v.performance?.median_output_tokens_per_second)
+      .map((v) => v.performance_v3?.mean_output_tokens_per_second)
       .filter((s): s is number => typeof s === "number" && s > 0);
 
     models.push({
