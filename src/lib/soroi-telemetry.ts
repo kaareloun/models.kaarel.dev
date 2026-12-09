@@ -1,25 +1,16 @@
-// Soroi Analytics and Soroi Errors. The site id and the DSN are public: every browser sees them.
-const ANALYTICS_SITE = "e109f4ef-622c-42de-be93-1b72e63fdbf8";
-const ERRORS_DSN = "";
+import { analytics } from "@soroi/sdk/analytics";
+import { createSoroi } from "@soroi/sdk/client";
+import { errors } from "@soroi/sdk/errors";
 
-// <script> entries for the root route's head(). Only production builds report.
-export function soroiTelemetryScripts() {
-  if (!import.meta.env.PROD) return [];
-  const scripts: Record<string, string | boolean>[] = [];
-  if (ERRORS_DSN) {
-    scripts.push({
-      src: "https://errors.soroi.dev/hibi.js",
-      defer: true,
-      "data-dsn": ERRORS_DSN,
-      "data-environment": "production",
-    });
-  }
-  if (ANALYTICS_SITE) {
-    scripts.push({
-      src: "https://analytics.soroi.dev/script.js",
-      defer: true,
-      "data-site": ANALYTICS_SITE,
-    });
-  }
-  return scripts;
+const SOROI_KEY = "pk_8246376ad846317b01afe092e6e2103b";
+const ERRORS_PROJECT = "models-kaarel-dev";
+const ANALYTICS_SITE = "e109f4ef-622c-42de-be93-1b72e63fdbf8";
+
+export function startSoroiTelemetry() {
+  if (!import.meta.env.PROD || typeof window === "undefined") return;
+  createSoroi({
+    publicKey: SOROI_KEY,
+    environment: "production",
+    use: [errors({ project: ERRORS_PROJECT }), analytics({ site: ANALYTICS_SITE })],
+  });
 }

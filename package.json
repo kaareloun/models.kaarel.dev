@@ -19,6 +19,7 @@
     "notify:test": "bun run src/scripts/testNotify.ts"
   },
   "dependencies": {
+    "@soroi/sdk": "^0.1.0",
     "@tanstack/react-router": "^1.121.12",
     "@tanstack/react-start": "^1.121.13",
     "clsx": "^2.1.1",
